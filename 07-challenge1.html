@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>07-calc-func</title>
+  </head>
+  <body>
+    <p>Calculator</p>
+    <p>
+      <button onclick="
+        updateCalculation('1');
+        ">
+        1
+      </button> 
+  
+      <button onclick="
+        updateCalculation('2');
+        ">
+        2
+      </button>
+  
+      <button onclick="
+        updateCalculation('3');
+        ">
+        3
+      </button>
+
+      <button onclick="
+        updateCalculation(' + ');
+      ">
+      +
+    </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('4');
+        ">
+        4
+      </button> 
+  
+      <button onclick="
+        updateCalculation('5');
+        ">
+        5
+      </button>
+  
+      <button onclick="
+        updateCalculation('6');
+        ">
+        6
+      </button>
+
+      <button onclick="
+        updateCalculation(' - ');
+        ">
+        -
+      </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('7');
+        ">
+        7
+      </button> 
+  
+      <button onclick="
+        updateCalculation('8');
+        ">
+        8
+      </button>
+  
+      <button onclick="
+        updateCalculation('9');
+        ">
+        9
+      </button>
+   
+      <button onclick="
+        updateCalculation('*');
+        ">
+        *
+      </button>
+
+    </p>
+
+    <p>
+
+      <button onclick="
+        updateCalculation('0');
+        ">
+        0
+      </button>
+
+      <button onclick="
+        updateCalculation('.');
+        ">
+        .
+      </button>
+
+      <button onclick="
+        updateCalculation('=');
+
+        ">
+        =
+      </button>
+
+      <button onclick="
+        updateCalculation('/');
+        ">
+        /
+      </button>
+
+    </p>
+
+    
+
+    <button onclick="
+      updateCalculation('Clear');
+      ">
+      Clear
+    </button>
+
+    <p style="margin-top: 50px;">
+      <a href="https://supersimple.dev/projects/calculator-final/">Click here</a> to see the final version of the project.
+    </p>
+
+
+    <script>
+      /*let name = 'Harshan';
+      console.log(`My name is: ${name}`);
+      
+      let cost = 1*5 + 2*3 + 1*9;
+      console.log(`Cost of food: $${cost}`);
+
+      let result = cost * 0.1;
+      console.log(`Tax(10%): $${result}`);
+
+      let totalCost = cost + result;
+      console.log('Total cost: $' + totalCost);*/
+
+      
+      let calculation = '';
+      function updateCalculation(str){
+        
+        if(str === '='){
+          calculation = eval(calculation);
+          console.log(calculation);
+
+        } else if(str === 'Clear') {
+          calculation = '';
+          console.log('Cleared.');
+
+        } else {
+          if(calculation === undefined){
+            calculation = '';
+          }
+          calculation += str ;
+          console.log(calculation);
+        } 
+        
+      }
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>09-calc</title>
+  </head>
+  <body>
+    <p>Calculator</p>
+    <p class="js-showNumber showNumber"></p>
+    <p>
+      <button onclick="
+        updateCalculation('1');
+        ">
+        1
+      </button> 
+  
+      <button onclick="
+        updateCalculation('2');
+        ">
+        2
+      </button>
+  
+      <button onclick="
+        updateCalculation('3');
+        ">
+        3
+      </button>
+
+      <button onclick="
+        updateCalculation(' + ');
+      ">
+      +
+    </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('4');
+        ">
+        4
+      </button> 
+  
+      <button onclick="
+        updateCalculation('5');
+        ">
+        5
+      </button>
+  
+      <button onclick="
+        updateCalculation('6');
+        ">
+        6
+      </button>
+
+      <button onclick="
+        updateCalculation(' - ');
+        ">
+        -
+      </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('7');
+        ">
+        7
+      </button> 
+  
+      <button onclick="
+        updateCalculation('8');
+        ">
+        8
+      </button>
+  
+      <button onclick="
+        updateCalculation('9');
+        ">
+        9
+      </button>
+   
+      <button onclick="
+        updateCalculation(' * ');
+        ">
+        *
+      </button>
+
+    </p>
+
+    <p>
+
+      <button onclick="
+        updateCalculation('0');
+        ">
+        0
+      </button>
+
+      <button onclick="
+        updateCalculation('.');
+        ">
+        .
+      </button>
+
+      <button onclick="
+        updateCalculation('=');
+
+        ">
+        =
+      </button>
+
+      <button onclick="
+        updateCalculation('/');
+        ">
+        /
+      </button>
+
+    </p>
+
+    
+
+    <button onclick="
+      updateCalculation('Clear');
+      ">
+      Clear
+    </button>
+
+    <button class="js-backspace" onclick="updateCalculation('backspace')">backspace</button>
+
+    <p style="margin-top: 50px;">
+      <a href="https://supersimple.dev/projects/calculator-final/">Click here</a> to see the final version of the project.
+    </p>
+
+
+    <script>
+
+      let calculation ='';
+      
+      function updateCalculation(str){
+
+        if(str === '='){
+          calculation = eval(calculation);
+
+        } else if(str === 'Clear') {
+          calculation = '';
+          
+        }else if(str === 'backspace'){
+          if(calculation){
+            const newCalculation = String(calculation).replace(/.$/ , '');
+            calculation = newCalculation;
+          }
+          
+        }else {
+          if(!calculation){
+            calculation = '';
+          }
+          calculation += str ;
+        } 
+        document.querySelector('.js-showNumber').innerHTML = calculation;
+      }
+
+    </script>
+  </body>
+</html>

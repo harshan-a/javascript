@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+  <html>
+  <head>
+    <title>09-dom-projects</title>
+  </head>
+  <body>
+    
+    <p>YouTube Subscribe Button</p>
+    <button class="sub-btn" onclick="subscribe()" style="margin-bottom: 34px;">
+      Subscribe
+    </button>
+
+    <p>Rock Paper Scissors</p>
+    <a href="/09-rock-paper-scissors.html">Click here</a>
+
+    <p style="margin-top: 50px;">Amazon Shipping Calculator</p>
+    <p>Orders under $40 = +$10 shipping.</p>
+    <p>Orders over $40 = FREE shipping.</p>
+    <input type="text" class="js-input" placeholder="Cost of order" onkeydown="Inputevent(event)">
+    <button class="js-calculate" onclick="costCalculate()">
+      Calculate
+    </button>
+    <p class="totalCost">
+
+    </p>
+
+
+
+    <script>
+      function subscribe(){
+        const subElement = document.querySelector('.sub-btn').innerText;
+
+        if(subElement === 'Subscribe'){
+          document.querySelector('.sub-btn').innerHTML = 'Subscribed';
+        }else{
+          document.querySelector('.sub-btn').innerHTML = 'Subscribe';
+        }
+      }
+
+      function costCalculate(){
+        let cost = Number(document.querySelector('.js-input').value);
+        if(cost < 40 && cost !== 0){
+          cost += 10;
+        }
+        document.querySelector('.totalCost')
+          .innerHTML = `$${cost}`;
+      }
+
+      function Inputevent(event){
+        if(event.key === 'Enter'){
+          costCalculate();
+        }
+      }
+    </script>
+  </body>
+</html>

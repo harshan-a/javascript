@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>11-exercise-part-2</title>
+  </head>
+
+  <body>
+    
+
+    <script>
+
+      const arr1 = ['hello', 'world', 'search', 'good'];
+      
+      function o11(arr){
+        let index = -1;
+
+        for(let i = 0; i < arr.length; i++){      
+          const arr1Value = arr[i];
+  
+          if(arr1Value === 'search'){
+            index = i;
+          }
+        }
+        console.log(index);
+      }
+      o11(arr1);
+      o11(['not', 'found']);
+      console.log('');
+
+
+
+      const arr2 = ['hello', 'world', 'search', 'good', 'search'];
+      
+      function p11(arr){
+        let index = -1;
+
+        for(let i = 0; i < arr.length; i++){      
+          const arr1Value = arr[i];
+  
+          if(arr1Value === 'search'){
+            index = i;
+            break;
+          }
+        }
+        console.log(index);
+      }
+      p11(arr2);
+      p11(['not', 'found']);
+      console.log('');
+
+
+
+      function findIndex(array, word) {
+
+        for(let i = 0; i < array.length; i++){      
+          const arr1Value = array[i];
+  
+          if(arr1Value === word){
+            // console.log('\'' + word + '\' first appeared at index number '+ i);
+            return i;
+          }
+        }
+        // console.log(word + ' not found ');
+        return -1;  
+      }
+      console.log(findIndex(arr2, 'search'));
+      console.log(findIndex(['green', 'red', 'blue', 'red'], 'red'));
+      console.log(findIndex(['green', 'red', 'blue', 'red'], 'yellow'));
+      console.log('');
+
+
+
+      function removeEgg(foods){
+        const result = [];
+
+        if(Array.isArray(foods)){
+          for(let i = 0; i < foods.length; i++){
+            const foodsValue = foods[i];
+
+            if(foodsValue === 'egg'){
+              continue;
+            }
+            result.push(foodsValue);
+          }
+          console.log(result);
+
+        }else{
+          console.log('Not a Array')
+        }
+      }
+      removeEgg(['egg', 'apple', 'egg', 'egg', 'ham']);
+      console.log('');
+
+
+
+      function remove2Egg(foods){
+        const result = [];
+        let removedEgg = 0;
+
+        if(Array.isArray(foods)){
+          for(let i = 0; i < foods.length; i++){
+            const foodsValue = foods[i];
+
+            if(foodsValue === 'egg' && removedEgg < 2){
+              removedEgg++;
+              continue;
+            }
+            result.push(foodsValue);
+          }
+          console.log(result);
+
+        }else{
+          console.log('Not a Array')
+        }
+      }
+      remove2Egg(['egg', 'apple', 'egg', 'egg', 'ham']);
+      console.log('');
+
+
+
+      function removeEggReverse(foods){
+        const result = [];
+        let removedEgg = 0;
+
+        if(Array.isArray(foods)){
+          foods.reverse();
+          for(let i = 0; i < foods.length; i++){
+            const foodsValue = foods[i];
+
+            if(foodsValue === 'egg' && removedEgg < 2){
+              removedEgg++;
+              continue;
+            }
+            result.push(foodsValue);
+          }
+          console.log(result.reverse());
+
+        }else{
+          console.log('Not a Array');
+        }
+      }
+      removeEggReverse(['egg', 'egg', 'apple', 'egg', 'egg', 'ham']);
+      console.log('');
+
+
+      
+      function removeEggReverse11u(foods){
+        const result = [];
+        let removedEgg = 0;
+
+        if(Array.isArray(foods)){
+          food = foods.slice();
+          food.reverse();
+          for(let i = 0; i < food.length; i++){
+            const foodsValue = food[i];
+
+            if(foodsValue === 'egg' && removedEgg < 2){
+              removedEgg++;
+              continue;
+            }
+            result.push(foodsValue);
+          }
+          console.log(foods);
+          console.log(result.reverse());
+
+        }else{
+          console.log('Not a Array');
+        }
+      }
+      removeEggReverse11u(['egg', 'apple', 'egg', 'egg', 'ham']);
+      console.log('');
+
+
+
+      function fizzBuzz(){
+        result = [];
+        for (let i = 1; i <= 20; i++) {
+
+          if (i % 3 === 0 && i % 5 === 0) {
+            result.push('FizzBuzz');
+
+          } else if (i % 3 === 0) {
+            result.push('Fizz');
+
+          } else if (i % 5 === 0) {
+            result.push('Buzz');
+
+          } else {
+            result.push(i);
+          }
+
+        }
+        return result;
+      }
+      console.log(fizzBuzz());
+      console.log('');
+
+
+
+      function unique(array){
+        result = [];
+
+        for (let i = 0; i < array.length; i++) {
+          const arrayValue = array[i];
+
+          if (findIndex(result , arrayValue) === -1){ //refer line 53;
+            result.push(arrayValue);
+          }
+        }
+        return result;
+      }
+      console.log(unique(['egg', 'apple', 'egg', 'egg', 'ham']));
+      console.log(unique(['green', 'red', 'blue', 'red']));
+      console.log(unique(['red', 'green', 'green', 'red']));
+      console.log('');
+
+
+    </script>
+  </body>
+</html>

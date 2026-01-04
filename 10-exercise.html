@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>10-exercise</title>
+    <link rel="stylesheet" href="css/10-projects.css">
+    <link rel="stylesheet" href="css/10-exercise.css">
+  </head>
+
+  <body>
+
+    <main>
+      <div style="display: flex; flex-direction: column;">
+  
+        <div class="a10">
+          <p>10a. Amazon button</p>
+          <button class="addToCart">
+            Add to Cart
+          </button>
+        </div>
+    
+        <div class="b10">
+          <p>10b. Uber buttons</p>
+          <button class="request">
+            Request now
+          </button>
+          <button class="schedule">
+            Schedule for later
+          </button>
+        </div>
+    
+        <div class="c10">
+          <p>10c</p>
+          <button class="js-btn" onclick="c10_btn()">
+            Test
+          </button>
+          <p class="js-result"></p>
+        </div>
+        
+        <div class="d10">
+          <p>10d</p>
+          <button class="js-gaming-btn gaming-btn" onclick="d10_btn()">
+            Gaming
+          </button>
+        </div>
+        
+        <div class="e10">
+          <p>10e</p>
+          <button class="js-gaming1-btn gaming-btn" onclick="e10_btns('.js-gaming1-btn')">
+            Gaming
+          </button>
+          <button class="js-Music-btn gaming-btn" onclick="e10_btns('.js-Music-btn')">
+            Music
+          </button>
+          <button class="js-Tech-btn gaming-btn" onclick="e10_btns('.js-Tech-btn')">
+            Tech
+          </button>
+        </div>
+  
+        <div class="g10">
+          <p>10g</p>
+          <button class="js-gaming2-btn gaming-btn" onclick="g10_btns('.js-gaming2-btn')">
+            Gaming
+          </button>
+          <button class="js-Music1-btn gaming-btn " onclick="g10_btns('.js-Music1-btn')">
+            Music
+          </button>
+          <button class="js-Tech1-btn gaming-btn" onclick="g10_btns('.js-Tech1-btn')">
+            Tech
+          </button>
+        </div>
+  
+        <div class="h10">
+          <p>10h</p>
+          <p>Amazon Shipping Calculator</p>
+          <p>Orders under $40 = +$10 shipping.</p>
+          <p>Orders over $40 = FREE shipping.</p>
+  
+          <input type="text" class="js-input input" placeholder="Cost of order" onkeydown="Inputevent(event)">
+  
+          <button class="js-calculate calculate" onclick="costCalculate()">
+            Calculate
+          </button>
+          <p class="totalCost"></p>
+        </div>
+  
+      </div>
+    </main>
+
+    <script src="/script/10-projects.js"></script>
+    <script src="script/10-exercise.js"></script>
+  </body>
+</html>

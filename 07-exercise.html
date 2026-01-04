@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>07-exercise</title>
+  </head>
+  <body>
+    
+
+    <script>
+      /*
+      function greet() {
+        console.log('Hello!');
+      }
+      greet();
+      greet();
+      */
+
+      /*
+      function greet(name) {
+        console.log('Hello! ' + name);
+      }
+      greet('John');
+      greet('Menon');
+      */
+
+      /*
+      function greet(name) {
+
+        if(name) {
+          console.log('Hello! ' + name);
+        } else {
+          console.log('Hi there!');
+        }
+      }
+      greet('John');
+      greet('Menon');
+      greet();
+      */
+
+      /*
+      function convertToFahrenheit(celsius){
+
+        if(!celsius) {
+          console.log('Give some value.')
+        } else {
+          fahrenheit = (celsius * 9/5) + 32;
+          console.log('Given Celsius: ' + celsius)
+          console.log(`Calculated Fahrenheit: ${fahrenheit}`);
+        }
+      }
+      convertToFahrenheit(25);
+      */
+
+
+      /*function convertToFahrenheit(fahrenheit){
+
+        if(!fahrenheit) {
+          console.log('Give some value.')
+        } else {
+          celsius = (fahrenheit - 32) * 5/9;
+          console.log('Given Celsius: ' + fahrenheit)
+          console.log(`Calculated Fahrenheit: ${celsius}`);
+        }
+      }
+      convertToFahrenheit(86);
+      */
+
+
+      function convertToFahrenheit(celsius){
+        fahrenheit = (celsius * 9/5) + 32;
+        return fahrenheit;
+      }
+
+      function convertToCelsius(fahrenheit){      
+        celsius = (fahrenheit - 32) * 5/9;
+        return celsius;
+      }
+
+
+        function convertTemperature(degrees,unit){
+
+        if(unit === 'f'){
+          const result = convertToCelsius(degrees);
+          console.log(`convertTemperature(86,'f'): '${result}C'`)
+
+        } else if(unit === 'c'){
+          const result = convertToFahrenheit(degrees);
+          console.log(`convertTemperature(25,'c'): '${result}F'`)
+        }
+      }
+      convertTemperature(25,'c');
+      convertTemperature(86,'f');
+    </script>
+  </body>
+</html>

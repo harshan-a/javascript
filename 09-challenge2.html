@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>09-cart quantity</title>
+  </head>
+  <body>
+    <p>Cart Quantity</p>
+
+    <button onclick="
+      if (cartQuantity === 10){ /* === mean that not convert both into same datatype */
+        //console.log('Cart quantity: ' +cartQuantity);
+        alert('The cart reached the maximum quantity. ')
+      } 
+      else{
+        //console.log('Cart quantity: ' +cartQuantity);
+      }
+      document.querySelector('.js-show-cartQuantity').innerHTML = `Cart Quantity: ${cartQuantity}`;
+      
+     ">
+      Show Quantity
+    </button>
+
+    <button onclick="
+      updateCartQuantity(1);
+     ">
+      Add to Cart
+    </button>
+
+    <button onclick="
+      updateCartQuantity(2);
+     ">
+      +2
+    </button>
+
+    <button onclick="
+      updateCartQuantity(3);
+
+     ">
+      +3
+    </button>
+
+    <button onclick="
+      updateCartQuantity(4);
+     ">
+      +4
+    </button> 
+
+    <button onclick="
+      updateCartQuantity(5);
+     ">
+      +5
+    </button>
+
+    <button onclick="
+      updateCartQuantity(-1);
+     ">
+      Remove from cart
+    </button>
+
+    <button onclick="
+      updateCartQuantity(-2);
+     ">
+      -2
+    </button>
+
+    <button onclick="
+      updateCartQuantity(-3);
+     ">
+      -3
+    </button>
+
+    <button onclick="
+      console.log('Cart was reset.');
+      cartQuantity = 0;
+      console.log('Cart quantity: ' +cartQuantity);
+      alert('The cart was reset.');
+     ">
+      Reset Cart
+    </button>
+    <p class="js-show-cartQuantity"></p>
+
+
+
+    <script>
+
+      let cartQuantity = 0;
+
+      function updateCartQuantity(change){
+        if(change > 0){
+          if(10 - cartQuantity < change && cartQuantity != 10){
+            alert('Can\'t update . Please select some other options.');
+            return;
+  
+          } else if(cartQuantity >= 10){
+            alert('The cart is full.');
+            return;
+          }
+
+        } else if(change < 0){
+          if(cartQuantity > 0 && cartQuantity + change < 0){
+            alert('Can\'t remove . Please select some other options.');
+            return;
+          
+          }else if(cartQuantity === 0){
+            alert('The cart is empty . Please add something to cart.');
+            return;
+          }
+
+        }
+        cartQuantity += change;
+        //console.log(`Cart quantity: ${cartQuantity}`);
+
+        document.querySelector('.js-show-cartQuantity').innerHTML = `Cart Quantity: ${cartQuantity}`;
+      }
+      
+    </script>
+  </body>
+</html>

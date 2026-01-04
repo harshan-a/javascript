@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>09-exercise</title>
+  </head>
+  <body>
+
+    <!--
+      <button>9a</button>
+      <button class="js-btn-2" onclick="btn2()">9b</button>
+    -->
+
+    <!--
+      <button onclick="updateResult('heads')">heads</button>
+      <button onclick="updateResult('tails')">tails</button>
+      <p class="result"></p>
+    -->
+
+    <!--
+      <input type="text" class="name" placeholder="Enter your name">
+      <input type="submit" class="submit" onclick="returnName()">
+      <p class="showName"></p>
+    -->
+    
+    <input type="text" class="name" placeholder="Enter your name" onkeydown="keyEvent(event)">
+    <input type="submit" class="submit" onclick="returnName()">
+    <p class="showName"></p>
+
+    <script>
+
+      //console.log(document.querySelector('button'))
+
+      /*
+      function btn2() {
+        const btn2Elem = document.querySelector('.js-btn-2').innerHTML;
+        if (btn2Elem === '9b'){
+          document.querySelector('.js-btn-2').innerHTML = '9b done';
+        }else{
+          document.querySelector('.js-btn-2').innerHTML = '9b';
+        }
+      }
+      */
+
+      /*
+      function updateResult(urPick){
+        document.querySelector('.result').innerHTML = `You chose: ${urPick}`;
+      }
+      */
+
+      /*
+      function returnName(){
+        const nameElem = document.querySelector('.name').value;
+        if(nameElem !== ''){
+          document.querySelector('.showName').innerHTML = `Your name is: ${nameElem}`;
+        }else{
+          alert('please enter something.');
+        }
+      }
+      */
+      
+      function returnName(){
+        const nameElem = document.querySelector('.name').value;
+        if(nameElem !== ''){
+          document.querySelector('.showName').innerHTML = `Your name is: ${nameElem}`;
+        }else{
+          alert('please enter something.');
+        }
+      }
+      function keyEvent(event){
+        if(event.key === 'Enter'){
+          returnName();
+        }
+      }
+    </script>
+  </body>
+</html>

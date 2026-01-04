@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>12-exercise</title>
+  </head>
+  <style>
+    div{
+      margin-bottom: 50px;
+    }
+  </style>
+
+  <body>
+
+    <div>
+      <p>
+        12c
+      </p>
+      <button class="start-btn js-start-btn">
+        Start
+      </button>
+    </div>
+
+    
+    <div>
+      <p>
+        12d
+      </p>
+      <button class="start-btn1 js-start-btn1">
+        Start
+      </button>
+    </div>
+
+    
+    <div>
+      <p>
+        12e
+      </p>
+      <button class="js-add-to-cart-btn1">
+        Add to cart
+      </button>
+      <p class="showAdded"></p>
+    </div>
+
+    
+    <div>
+      <p>
+        12f
+      </p>
+      <button class="js-add-to-cart-btn2">
+        Add to cart
+      </button>
+      <p class="showAdded1"></p>
+    </div>
+
+
+
+
+
+
+
+
+    <script>
+      const add = () => {
+        console.log(2 + 3);
+      }
+
+      add();
+      add();
+      console.log('');
+
+
+      function runTwice(fun) {
+        fun();
+        fun();
+      }
+      
+      runTwice(() => {
+        console.log('12b');
+      })
+      runTwice(add);
+      console.log('');
+
+
+
+      document.querySelector('.js-start-btn')
+        .addEventListener('click', () => {
+          btnTextChange('12c');
+        });
+        
+      document.querySelector('.js-start-btn1')
+        .addEventListener('click', () => {
+          btnTextChange('12d');
+        });
+
+      document.querySelector('.js-add-to-cart-btn1')
+        .addEventListener('click', () => {
+          renderAdded('12e');
+        });
+        
+      document.querySelector('.js-add-to-cart-btn2')
+        .addEventListener('click', () => {
+          renderAdded('12f');
+        });
+        
+
+      let setTimeoutId;
+
+      function btnTextChange(exNo) {
+        const btnElem = document.querySelector('.start-btn');
+        const btnElem1 = document.querySelector('.start-btn1');
+
+        if(exNo === '12c') {
+          if(btnElem.innerText === 'Start') {
+            setTimeout(() => {
+              btnElem.innerHTML = 'Finished!';
+            }, 1000);
+  
+          } else {
+            btnElem.innerHTML = 'Start';
+          }
+        }        
+
+        if(exNo === '12d') {
+          if(btnElem1.innerText === 'Start') {
+            btnElem1.innerHTML = 'Loading...';
+
+            setTimeoutId = setTimeout(() => {    // line 72
+              btnElem1.innerHTML = 'Finished!';
+            }, 1000);
+
+          } else if (btnElem1.innerHTML === 'Finished!') {
+            // clearTimeout(setTimeoutId);
+            btnElem1.innerHTML = 'Start';
+          }
+        }
+      }
+
+
+
+      let setTimeoutId1;
+      
+      function renderAdded(exNo) {
+
+        if(exNo === '12e') {
+          const renderElem = document.querySelector('.showAdded');
+  
+          renderElem.innerHTML = 'Added';
+  
+          setTimeout(() => {
+            renderElem.innerHTML = '';
+          }, 2000);
+        }
+
+        if(exNo === '12f') {
+          const renderElem = document.querySelector('.showAdded1');
+
+          renderElem.innerHTML = 'Added';
+
+          clearTimeout(setTimeoutId1);
+
+          setTimeoutId1 = setTimeout(() => {
+              renderElem.innerHTML = '';
+            }, 2000);
+  
+          /*
+          if(renderElem.innerHTML === ''){
+            renderElem.innerHTML = 'Added';
+    
+            setTimeoutId1 = setTimeout(function() {
+              renderElem.innerHTML = '';
+            }, 2000);
+
+          } else {
+            clearTimeout(setTimeoutId1);
+
+            setTimeoutId1 = setTimeout(function() {
+              renderElem.innerHTML = '';
+            }, 2000);
+          }
+          */
+
+        }
+      }
+
+      
+
+      function titleChange(){
+
+        setInterval(() => {
+          if (document.title === '12-exercise') {
+            document.title = '(2) New messages';
+
+          } else {
+            document.title = '12-exercise';
+          }
+        }, 1000);
+      }
+      // titleChange();  // ex: 12g
+
+      </script>
+  </body>
+</html>

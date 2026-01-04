@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>12-i</title>
+  </head>
+
+  <body>
+
+    <button class="js-add-btn" title="Add messages">
+      Add
+    </button>
+
+    <button class="js-remove-btn" title="Remove messages">
+      Remove
+    </button>
+
+
+
+
+    <script>
+
+      document.querySelector('.js-add-btn')
+        .addEventListener('click', () => {
+          messages++;
+          clearInterval(setIntervalId);
+          setIntervalfunc();
+        });
+
+      document.querySelector('.js-remove-btn')
+        .addEventListener('click', () => {
+          checkMessage();
+        });
+
+
+      let setIntervalId;
+      let messages = 0;
+
+
+      function setIntervalfunc() {
+        if(messages) {
+          setIntervalId = setInterval(() => {
+            if(document.title === '12-i') {
+              document.title = `(${messages}) New messages`;
+    
+            } else {
+              document.title = '12-i';
+            } 
+          }, 1000);
+        }
+      }
+      setIntervalfunc();
+
+
+      function checkMessage() {
+        clearInterval(setIntervalId);
+        document.title = '12-i';
+
+        if(messages > 1) {
+          messages--;
+          setIntervalfunc();
+
+        } else if(messages === 1) {
+          messages--;
+        }
+      }
+      
+
+
+      // there is a alter solution to see that visit dev's solution site.
+
+    </script>
+  </body>
+</html>

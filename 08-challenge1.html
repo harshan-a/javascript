@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>head-or-tail-obj</title>
+  </head>
+  <body>
+    
+    <button onclick="playGame('heads')">
+      heads
+    </button>
+
+    <button onclick="playGame('tails')">
+      tails
+    </button>
+
+    <button onclick="
+      score['wins'] = 0;
+      score.losses = 0;
+      console.log(score);
+      localStorage.removeItem('score1');
+      ">
+      Reset
+    </button>
+    
+    <script>
+      
+      const score = JSON.parse(localStorage.getItem('score1')) || {
+        wins: 0,
+        losses: 0
+      };
+      console.log(score);
+      function playGame(myGuess){
+        
+        let computerGuess = Math.random();
+        computerGuess = (computerGuess > 0 && computerGuess <= 1/2 ) ? 'heads' : 'tails';
+        
+        let result = '';
+        if(computerGuess === myGuess){
+          result = 'You win';
+        }else {
+          result = 'You lose';
+        }
+        
+        result === 'You win' ? score.wins++ : score.losses++;
+        console.log(score);
+
+        localStorage.setItem('score1' , JSON.stringify(score));
+
+//         alert(`Your guess ${myGuess}. Computer Guess ${computerGuess}. '${result}'.
+// Wins: ${score.wins}, Losses: ${score.losses}`);
+      }
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>08-calc</title>
+  </head>
+  <body>
+    <p>Calculator</p>
+    <p>
+      <button onclick="
+        updateCalculation('1');
+        ">
+        1
+      </button> 
+  
+      <button onclick="
+        updateCalculation('2');
+        ">
+        2
+      </button>
+  
+      <button onclick="
+        updateCalculation('3');
+        ">
+        3
+      </button>
+
+      <button onclick="
+        updateCalculation(' + ');
+      ">
+      +
+    </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('4');
+        ">
+        4
+      </button> 
+  
+      <button onclick="
+        updateCalculation('5');
+        ">
+        5
+      </button>
+  
+      <button onclick="
+        updateCalculation('6');
+        ">
+        6
+      </button>
+
+      <button onclick="
+        updateCalculation(' - ');
+        ">
+        -
+      </button>
+
+    </p>
+
+    <p>
+      <button onclick="
+        updateCalculation('7');
+        ">
+        7
+      </button> 
+  
+      <button onclick="
+        updateCalculation('8');
+        ">
+        8
+      </button>
+  
+      <button onclick="
+        updateCalculation('9');
+        ">
+        9
+      </button>
+   
+      <button onclick="
+        updateCalculation('*');
+        ">
+        *
+      </button>
+
+    </p>
+
+    <p>
+
+      <button onclick="
+        updateCalculation('0');
+        ">
+        0
+      </button>
+
+      <button onclick="
+        updateCalculation('.');
+        ">
+        .
+      </button>
+
+      <button onclick="
+        updateCalculation('=');
+
+        ">
+        =
+      </button>
+
+      <button onclick="
+        updateCalculation('/');
+        ">
+        /
+      </button>
+
+    </p>
+
+    
+
+    <button onclick="
+      updateCalculation('Clear');
+      ">
+      Clear
+    </button>
+
+    <p style="margin-top: 50px;">
+      <a href="https://supersimple.dev/projects/calculator-final/">Click here</a> to see the final version of the project.
+    </p>
+
+
+    <script>
+
+      console.log(localStorage.getItem('calc'));
+      
+      function updateCalculation(str){
+        let calculation = (localStorage.getItem('calc')) || '';
+        
+        if(str === '='){
+          calculation = eval(calculation);
+          console.log(calculation);
+
+        } else if(str === 'Clear') {
+          localStorage.removeItem('calc');
+          calculation = '';
+          console.log('Cleared.');
+
+        } else {
+          if(!calculation || calculation === 'undefined'){
+           calculation = '';
+          }
+          calculation += str ;
+          console.log(calculation);
+        } 
+        localStorage.setItem('calc', calculation);
+      }
+
+    </script>
+  </body>
+</html>
